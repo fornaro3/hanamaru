@@ -140,26 +140,51 @@ const MAX_LETTERS = 4;
 
 /* ---------- Progresso salvo no aparelho ---------- */
 const SAVE = 'hanamaru-v1';
-let saved = { best: 0, weight: {} };
+let saved = { best: 0, deck: [] };
 try {
   const old = JSON.parse(localStorage.getItem(SAVE));
-  if (old) saved = { best: Number(old.best) || 0, weight: old.weight || {} };
+  if (old) saved = { best: Number(old.best) || 0, deck: (Array.isArray(old.deck) ? old.deck : []).filter(k => KANA.some(x => x[0] === k[0])) };
 } catch {}
 const save = () => { try { localStorage.setItem(SAVE, JSON.stringify(saved)); } catch {} };
 
 /* ---------- Estado ---------- */
 const $ = id => document.getElementById(id);
+let isReview = false;     // a carta atual é revisão de um erro?
 let phase = 'typing';     // typing | right | wrong
 let typed = '', streak = 0, current, recent = [], timer;
 
-// Sorteio: kana errado ganha peso e volta mais vezes; os últimos vistos não repetem.
+// Baralho: cada rodada tem os 46 kana, um de cada, embaralhados. Ninguém repete
+// à toa nem some. Kana errado volta 5 a 8 cartas depois, só uma vez por
+// rodada (a carta de revisão leva um '*'), para não tomar conta do jogo.
+const LOOKAHEAD = 12;
+function shuffled() {
+  const a = KANA.map(k => k[0]);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function refill() {
+  while (saved.deck.length <= LOOKAHEAD) {
+    const last = [...recent, ...saved.deck].slice(-4).map(k => k[0]);
+    let round;
+    do round = shuffled(); while (round.slice(0, 4).some(k => last.includes(k)));
+    saved.deck.push(...round);
+  }
+}
 function pick() {
-  const pool = KANA.filter(k => !recent.includes(k[0]));
-  const w = k => saved.weight[k[0]] || 1;
-  let r = Math.random() * pool.reduce((sum, k) => sum + w(k), 0);
-  const found = pool.find(k => (r -= w(k)) < 0) || pool[0];
-  recent = [...recent, found[0]].slice(-4);
-  return found;
+  refill();
+  const card = saved.deck.shift(), kana = card[0];
+  isReview = card.length > 1;
+  recent = [...recent, kana].slice(-4);
+  return KANA.find(k => k[0] === kana);
+}
+function reviewSoon(kana) {
+  if (isReview) return;
+  refill();
+  if (saved.deck.slice(0, LOOKAHEAD).some(k => k[0] === kana)) return;   // já vai voltar logo
+  saved.deck.splice(4 + Math.floor(Math.random() * 4), 0, kana + '*');
 }
 
 /* ---------- Marcas da caneta vermelha ---------- */
@@ -233,7 +258,6 @@ function check() {
     phase = 'right';
     streak++;
     saved.best = Math.max(saved.best, streak);
-    saved.weight[kana] = Math.max(1, (saved.weight[kana] || 1) - 2);
     const flower = streak % FLOWER_EVERY === 0;
     mark(flower ? 'flower' : 'circle');
     $('note').textContent = flower ? `Hanamaru! ${streak} seguidos` :
@@ -249,7 +273,7 @@ function miss() {
   const [kana, reading] = current;
   phase = 'wrong';
   streak = 0;
-  saved.weight[kana] = Math.min(10, (saved.weight[kana] || 1) + 4);
+  reviewSoon(kana);
   if (typed) mark('cross');
   $('pad').lastElementChild.classList.add('shake');
   $('answer').innerHTML = (typed ? `<s>${typed}</s>` : '') + `<span class="fix">${reading}</span>`;
