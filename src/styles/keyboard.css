@@ -1,0 +1,6 @@
+.keys,.panel{display:grid;gap:clamp(6px,1.1dvh,10px)}
+.keys{padding:0 5px;touch-action:manipulation}
+.row{display:flex;justify-content:center;gap:5px}
+.row button{flex:0 1 calc(10% - 4.5px);min-width:0;padding:0;font-size:21px}
+.row .del{flex-basis:calc(15% - 2.5px);display:grid;place-items:center}
+.row .del svg{width:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

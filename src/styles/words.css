@@ -1,0 +1,22 @@
+/* Palavras: ilustração em cima, um quadrado de caderno por kana embaixo */
+.box{
+  position:relative;display:grid;place-items:center;border:2px solid var(--ink);
+  font:600 calc(var(--c)*.84)/1 "Klee",serif;
+  background:linear-gradient(var(--guide),var(--guide)) center/1.5px 100% no-repeat,linear-gradient(var(--guide),var(--guide)) center/100% 1.5px no-repeat;
+}
+[data-mode=palavras] .pad{--w:min(90vw,420px);width:var(--w)}
+[data-mode=palavras] .sheet{grid-template-rows:1fr auto;padding:5% 0 3%}
+[data-mode=palavras] .sheet::before,[data-mode=palavras] .sheet::after{display:none}
+.pic{width:calc(var(--s)*.42);height:calc(var(--s)*.42)}
+.cells{--c:min(calc(var(--w)*.92/var(--n)),calc(var(--s)*.33));display:flex}
+.cell{text-align:center}
+.cell .box{display:inline-grid;vertical-align:top;width:var(--c);height:var(--c)}
+.cell+.cell .box,.box+.box{border-left-width:0}
+.read{display:block;height:1.5em;line-height:1.5;font-size:clamp(14px,calc(var(--s)*.062),19px);font-weight:700;color:var(--soft);visibility:hidden}
+.graded .read{visibility:visible}
+.missed .box,.missed .read{color:var(--red)}
+[data-mode=palavras] .mark{inset:-7% -4% auto auto;width:calc(var(--s)*.42);height:calc(var(--s)*.42);stroke-width:5.5}
+[data-mode=palavras] .mark.flower path{stroke-width:4}
+[data-mode=palavras] .mark.cross{inset:3% 3% auto auto;width:calc(var(--s)*.16);height:calc(var(--s)*.16);stroke-width:3.4}
+[data-mode=palavras] .answer s{font-size:22px}
+.note strong{font-weight:700;color:var(--ink)}

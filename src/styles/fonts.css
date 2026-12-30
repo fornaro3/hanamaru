@@ -1,0 +1,5 @@
+/* Fontes embutidas (licença SIL OFL 1.1): Klee One e Zen Maru Gothic.
+   Ilustrações: Fluent Emoji, (c) Microsoft Corporation, licença MIT. */
+@font-face{font-family:"Klee";font-weight:600;src:url(data:font/woff2;base64,{{klee-600}}) format("woff2")}
+@font-face{font-family:"Maru";font-weight:500;src:url(data:font/woff2;base64,{{maru-500}}) format("woff2")}
+@font-face{font-family:"Maru";font-weight:700;src:url(data:font/woff2;base64,{{maru-700}}) format("woff2")}

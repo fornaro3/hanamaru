@@ -1,0 +1,31 @@
+/* Claro: caderno escolar. Escuro: lousa e giz. */
+:root{
+  color-scheme:light dark;
+  --page:#bfe3ef; --sheet:#fff; --guide:#86bfd2; --ink:#14294d; --soft:#3a5675;
+  --red:#d3203a; --key:#eaf7fb; --key-edge:#8fc3d5; --go:#14294d; --go-text:#fff; --go-edge:#071530;
+  --ease:cubic-bezier(.2,.8,.3,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#1d4639; --sheet:#275747; --guide:#5d9380; --ink:#f6f7ee; --soft:#bcd4c8;
+  --red:#ff9ba6; --key:#2f6552; --key-edge:#12332a; --go:#f6f7ee; --go-text:#17382e; --go-edge:#9db5a9;
+}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  background:var(--page);color:var(--ink);font:500 16px/1.35 "Maru","Klee",system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
+}
+.app{
+  height:100vh;height:100dvh;max-width:500px;margin:auto;display:flex;flex-direction:column;
+  padding:max(14px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));
+}
+
+[hidden]{display:none!important}
+
+button{
+  font:inherit;color:var(--ink);background:var(--key);border:0;border-radius:9px;cursor:pointer;
+  box-shadow:0 3px 0 var(--key-edge);height:clamp(36px,6.3dvh,54px);touch-action:manipulation;
+}
+button.down,button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}

@@ -1,0 +1,13 @@
+{
+  "name": "hanamaru",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/core.test.js"
+  },
+  "devDependencies": {
+    "@iconify-json/fluent-emoji-flat": "^1.2.3",
+    "esbuild": "^0.28.2"
+  }
+}

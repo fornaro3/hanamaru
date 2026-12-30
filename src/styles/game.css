@@ -1,0 +1,48 @@
+.top{display:flex;align-items:center;gap:8px;padding:0 16px 0 6px;min-height:44px}
+.top .back{width:44px;height:44px;flex:none;background:none;box-shadow:none;display:grid;place-items:center;padding:0}
+.top .back svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:5px}
+.dots i{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--soft);opacity:.55;transition:transform .3s var(--ease)}
+.dots i.on{border-color:var(--red);background:var(--red);opacity:1;transform:scale(1.1)}
+.score{margin-left:auto;white-space:nowrap;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.score b{color:var(--ink);font-weight:700;font-size:21px;margin-left:3px}
+.score span+span{margin-left:10px}
+
+.play{flex:1;min-height:0;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2dvh,20px)}
+.pad{--s:min(74vw,40dvh,340px);position:relative;width:var(--s);height:var(--s);flex:none}
+.sheet{
+  position:absolute;inset:0;background:var(--sheet);border:2.5px solid var(--ink);border-radius:3px;
+  display:grid;place-items:center;
+}
+.sheet::before,.sheet::after{content:"";position:absolute}
+.sheet::before{left:50%;top:0;bottom:0;border-left:2px dashed var(--guide)}
+.sheet::after{top:50%;left:0;right:0;border-top:2px dashed var(--guide)}
+.kana{position:relative;z-index:1;font:600 calc(var(--s)*.82)/1 "Klee",serif}
+.kana.two{font-size:calc(var(--s)*.5);white-space:nowrap}
+.mark{position:absolute;inset:-7%;width:114%;height:114%;z-index:2;fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .42s ease-out forwards}
+.mark.flower path{stroke-width:2.4;stroke-opacity:.88;animation-duration:1s;animation-timing-function:ease-in-out}
+.mark.cross path+path{animation-delay:.14s;animation-duration:.2s}
+.mark.cross path{animation-duration:.2s}
+.logo .mark{inset:0;width:100%;height:100%;stroke-width:3}
+
+.leaving{z-index:3;animation:leave .38s ease-in forwards}
+.shake{animation:shake .36s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes leave{to{transform:translate(45%,-135%) rotate(16deg);opacity:0}}
+@keyframes shake{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
+
+.answer{display:flex;align-items:center;justify-content:center;gap:12px;height:46px;font-weight:700;font-size:34px;line-height:1}
+.answer .hint{font-size:18px;font-weight:500;color:var(--soft)}
+.answer s{color:var(--soft);font-weight:500;font-size:26px;text-decoration-thickness:2px}
+.answer .fix{color:var(--red)}
+.caret{display:inline-block;width:3px;height:32px;border-radius:2px;background:var(--red);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.note{min-height:26px;color:var(--soft);font-size:17px;text-align:center;padding:0 16px}
+.note b{font:600 23px/1 "Klee",serif;color:var(--ink)}
+
+.actions{display:flex;gap:8px;padding:0 4px}
+.actions button{font-size:18px;font-weight:700;flex:1}
+.actions .go{flex:2;background:var(--go);color:var(--go-text);box-shadow:0 3px 0 var(--go-edge)}
+@media (max-width:350px){.dots{gap:3px}.dots i{width:12px;height:12px}.score{font-size:13px}.score b{font-size:18px}}

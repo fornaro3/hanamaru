@@ -1,0 +1,57 @@
+/* Frases: folha com figura e enunciado, linha da resposta e blocos */
+.task{width:min(90vw,420px);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.task button{height:32px;padding:0 12px;font-size:14px;box-shadow:0 2px 0 var(--key-edge)}
+[data-mode=frases] .stage{gap:clamp(6px,1.3dvh,14px);padding-bottom:clamp(6px,1.3dvh,14px)}
+[data-mode=frases] .pad{--s:min(32dvh,270px);--w:min(90vw,420px);width:var(--w);flex:1 1 0;min-height:0;max-height:300px}
+[data-mode=frases] .sheet{grid-template-rows:minmax(0,1fr) auto;padding:12px 10px;gap:6px}
+[data-mode=frases] .sheet::before,[data-mode=frases] .sheet::after{display:none}
+[data-mode=frases] .pic{width:auto;height:100%;max-width:60%;min-height:0;aspect-ratio:1;max-height:150px}
+.prompt{font-size:clamp(20px,3dvh,25px);font-weight:700;text-align:center;line-height:1.25}
+.ja{word-break:keep-all;font-family:"Klee",serif;font-weight:600}
+[data-mode=frases] .mark{inset:-14px -8px auto auto;width:calc(var(--s)*.4);height:calc(var(--s)*.4);stroke-width:5.5}
+[data-mode=frases] .mark.flower path{stroke-width:4}
+[data-mode=frases] .mark.cross{inset:10px 10px auto auto;width:calc(var(--s)*.16);height:calc(var(--s)*.16);stroke-width:3.4}
+[data-mode=frases] .note{display:none}
+
+.block{height:var(--b);padding:0 12px;font:600 21px/1 "Klee",serif;white-space:nowrap}
+.panel,.answer{--b:clamp(38px,5.8dvh,48px)}
+/* Duas linhas de caderno para a resposta */
+[data-mode=frases] .answer{
+  width:min(94vw,440px);height:calc(var(--b)*2 + 22px);flex:none;flex-wrap:wrap;align-content:flex-start;gap:11px 6px;padding:2px 0;
+  background:linear-gradient(var(--guide),var(--guide)) 0 calc(var(--b) + 7px)/100% 2px no-repeat,linear-gradient(var(--guide),var(--guide)) 0 100%/100% 2px no-repeat;
+}
+[data-mode=frases] .answer .hint{align-self:center;line-height:var(--b)}
+.answer.many .block{padding:0 6px;font-size:16px}
+[data-mode=frases] .answer.many{column-gap:4px}
+.answer .block:disabled{opacity:1}
+.answer.wrong .block{color:var(--soft);text-decoration:line-through;box-shadow:none}
+[data-mode=frases] .panel{min-height:calc(var(--b)*3 + 26px);display:grid;align-content:center}
+.bank{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 7px;padding:0 6px}
+.block.used{opacity:.35;color:transparent;box-shadow:none}
+.result{text-align:center;padding:0 12px;line-height:1.3}
+.result .verdict{font-weight:700}
+.result.no .verdict,.result.no .ja{color:var(--red)}
+.result .ja{font-size:clamp(20px,5.8vw,24px)}
+.result .romaji{color:var(--soft)}
+.result .why{margin-top:4px;color:var(--soft);font-size:15px}
+
+.lesson{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.lesson-text{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:12px 20px;display:flex;flex-direction:column;gap:30px}
+.lesson article:first-child{margin-top:auto}
+.lesson article:last-child{margin-bottom:auto}
+.lesson h2{font:700 clamp(25px,7vw,32px)/1.25 "Maru","Klee",sans-serif;word-break:keep-all}
+.lesson article>p{word-break:keep-all;font-size:17px;line-height:1.45;margin-top:10px}
+.lesson ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px}
+.lesson li{background:var(--sheet);border:2.5px solid var(--ink);border-radius:3px;padding:12px 14px}
+.lesson li .ja{font-size:23px;line-height:1.3}
+.lesson .romaji{color:var(--soft)}
+.lesson .actions{padding:0 9px}
+
+/* Telas muito baixas: o espaço vai para a figura */
+@media (max-height:540px) and (orientation:portrait){
+  .panel,.answer{--b:34px}
+  [data-mode=frases] .panel{min-height:calc(var(--b)*3 + 18px)}
+  [data-mode=frases] .sheet{padding:6px 8px;gap:2px}
+  .prompt{font-size:17px}
+  .bank{row-gap:7px}
+}

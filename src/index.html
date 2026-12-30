@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanamaru</title>
+<meta name="description" content="Treine japonês: hiragana, katakana, palavras ilustradas e frases.">
+<meta name="theme-color" content="#bfe3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d4639" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hanamaru">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fff'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23d3203a' stroke-width='10'/%3E%3C/svg%3E">
+<!-- Arquivo gerado por build.mjs. Edite os arquivos em src/, não este. -->
+<style>{{styles}}</style>
+</head>
+<body>
+<main class="app home" id="home">
+  <div class="brand">
+    <div class="logo" id="logo"></div>
+    <h1 lang="ja" aria-label="Hanamaru">はなまる</h1>
+  </div>
+  <fieldset class="level">
+    <legend>Sons</legend>
+    <div class="levels" id="levels"></div>
+    <p id="level-text" role="status"></p>
+  </fieldset>
+  <nav class="groups" id="groups" aria-label="Modos de jogo"></nav>
+</main>
+<main class="app game" id="game" hidden>
+  <header class="top">
+    <button type="button" class="back" id="back" aria-label="Voltar aos modos"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <div class="dots" id="dots" role="img"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="score"><span>Sequência <b id="streak">0</b></span><span>Recorde <b id="best">0</b></span></div>
+  </header>
+  <div class="play" id="play">
+    <section class="stage">
+      <div class="task" id="task"><span id="task-label"></span><button type="button" id="explain" data-key="explain">Explicação</button></div>
+      <div class="pad" id="pad"></div>
+      <div class="answer" id="answer"></div>
+      <div class="note" id="note" role="status"></div>
+    </section>
+    <section class="keys" aria-label="Resposta">
+      <div class="panel" id="panel"></div>
+      <div class="actions"><button type="button" id="skip" data-key="skip">Não sei</button><button type="button" class="go" id="go" data-key="go">Conferir</button></div>
+    </section>
+  </div>
+  <section class="lesson" id="lesson" hidden>
+    <div class="lesson-text" id="lesson-text"></div>
+    <div class="actions"><button type="button" class="go" id="lesson-go" data-key="start">Começar a treinar</button></div>
+  </section>
+</main>
+<script>{{script}}</script>
+</body>
+</html>

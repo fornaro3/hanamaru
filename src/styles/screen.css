@@ -1,0 +1,23 @@
+@media (orientation:landscape) and (max-height:500px){
+  .home{max-width:920px;gap:16px}
+  .groups{grid-template-columns:1fr 1fr;gap:16px 20px}
+  #g-frases{grid-column:1/-1}
+  #g-frases .options{grid-template-columns:repeat(4,1fr)}
+  .level{display:grid;grid-template-columns:auto 1fr;column-gap:14px}
+  .level p{margin-top:4px}
+  .levels span{height:38px}
+  .option .art{--a:40px}
+  .option .art.n2{--a:36px}
+  .game{max-width:920px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .play{display:grid;grid-template:1fr/1fr 1.2fr;column-gap:16px}
+  [data-mode=frases] .pad{--w:44vw;--s:50dvh}
+  .task,[data-mode=frases] .answer{width:100%}
+  .panel,.answer{--b:36px}
+  .pad{--s:min(48dvh,36vw)}
+  [data-mode=palavras] .pad{--w:40vw}
+  .keys{align-self:center}
+  button{height:clamp(36px,13dvh,50px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .mark path,.leaving,.shake,.caret{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
